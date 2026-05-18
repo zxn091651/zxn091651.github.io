@@ -1,243 +1,192 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Travel | Xuning Zheng-An academic trash</title>
-    <link>http://localhost:1313/travel/</link>
-      <atom:link href="http://localhost:1313/travel/index.xml" rel="self" type="application/rss+xml" />
-    <description>Travel</description>
-    <generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Fri, 17 May 2024 00:00:00 +0000</lastBuildDate>
-    <image>
-      <url>http://localhost:1313/media/icon_hu68170e94a17a2a43d6dcb45cf0e8e589_3079_512x512_fill_lanczos_center_3.png</url>
-      <title>Travel</title>
-      <link>http://localhost:1313/travel/</link>
-    </image>
-    
-    <item>
-      <title>Quanzhou</title>
-      <link>http://localhost:1313/travel/quanzhou/</link>
-      <pubDate>Fri, 17 May 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/travel/quanzhou/</guid>
-      <description>&lt;p&gt;&lt;strong&gt;Quanzhou&lt;/strong&gt; is actually a nice city for travelling and enjoying. Although the schedule of the competition was nervous, we still enjoyed some local food, which was delicious.😋&lt;/p&gt;
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&#34;en&#34;&gt;
-&lt;head&gt;
-    &lt;meta name=&#34;viewport&#34; content=&#34;user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js&#34;&gt;&lt;/script&gt;
-    &lt;link rel=&#34;stylesheet&#34; href=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js&#34;&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-
-&lt;div data-nanogallery2=&#39;{
-	 &#34;thumbnailDisplayTransition&#34;:          &#34;none&#34;,
-     &#34;thumbnailDisplayTransitionDuration&#34;:  500,
-     &#34;thumbnailDisplayInterval&#34;:            30,
-     &#34;galleryDisplayTransition&#34;:            &#34;none&#34;,
-     &#34;galleryDisplayTransitionDuration&#34;:    500,
-     &#34;galleryDisplayMode&#34;: &#34;rows&#34;,
-     &#34;galleryMaxRows&#34;: 3,
-     &#34;thumbnailDisplayOutsideScreen&#34;: &#34;false&#34;,
-     &#34;eventsDebounceDelay&#34;: 10,
-     &#34;thumbnailL1BorderHorizontal&#34;: 0,
-     &#34;thumbnailL1BorderVertical&#34;: 0,
-     &#34;thumbnailLabel&#34;: {
-        &#34;titleFontSize&#34;: &#34;1em&#34;
-     },
-     &#34;thumbnailHoverEffect2&#34;: &#34;image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)&#34;,
-     &#34;galleryTheme&#34;: {
-        &#34;thumbnail&#34;: {
-            &#34;borderRadius&#34;: &#34;8px&#34;
-        }
-     },
-     &#34;thumbnailToolbarImage&#34;: {
-        &#34;topLeft&#34;: &#34;&#34;,
-        &#34;topRight&#34;: &#34;&#34;,
-        &#34;bottomLeft&#34;: &#34;&#34;,
-        &#34;bottomRight&#34;: &#34;&#34;
-     },
-     &#34;viewerToolbar&#34;:   {
-        &#34;display&#34;: true,
-        &#34;standard&#34;: &#34;label&#34;
-     },
-     &#34;viewerTools&#34;:     {
-        &#34;topLeft&#34;:    &#34;pageCounter, playPauseButton&#34;,
-        &#34;topRight&#34;:   &#34;downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton&#34;
-     },
-     &#34;viewerGalleryTWidth&#34;: 40,
-     &#34;viewerGalleryTHeight&#34;: 40
-}&#39;&gt;
-    
-&lt;a href=&#34;pic/1.JPG&#34; data-ngThumb=&#34;pic/1.JPG&#34;&gt;Start tour&lt;/a&gt;
-&lt;a href=&#34;pic/2.JPG&#34; data-ngThumb=&#34;pic/2.JPG&#34;&gt;Simple lunch&lt;/a&gt;
-&lt;a href=&#34;pic/3.JPG&#34; data-ngThumb=&#34;pic/3.JPG&#34;&gt;Contest&lt;/a&gt;
-&lt;a href=&#34;pic/4.JPG&#34; data-ngThumb=&#34;pic/4.JPG&#34;&gt;BBQ&lt;/a&gt;
-&lt;a href=&#34;pic/5.JPG&#34; data-ngThumb=&#34;pic/5.JPG&#34;&gt;Our room&lt;/a&gt;
-&lt;a href=&#34;pic/6.JPG&#34; data-ngThumb=&#34;pic/6.JPG&#34;&gt;Shaxian Delicacies&lt;/a&gt;
-&lt;a href=&#34;pic/7.JPG&#34; data-ngThumb=&#34;pic/7.JPG&#34;&gt;Mc&lt;/a&gt;
-&lt;a href=&#34;pic/8.JPG&#34; data-ngThumb=&#34;pic/8.JPG&#34;&gt;Hamburger&lt;/a&gt;
-&lt;a href=&#34;pic/9.JPG&#34; data-ngThumb=&#34;pic/9.JPG&#34;&gt;Cool robot&lt;/a&gt;
-&lt;a href=&#34;pic/10.JPG&#34; data-ngThumb=&#34;pic/10.JPG&#34;&gt;Beef hot pot&lt;/a&gt;
-&lt;a href=&#34;pic/11.JPG&#34; data-ngThumb=&#34;pic/11.JPG&#34;&gt;Fish&lt;/a&gt;
-&lt;a href=&#34;pic/Quanzhou.mp4&#34; data-ngThumb=&#34;pic/Quanzhou.mp4&#34;&gt;Cute dog robot&lt;/a&gt;
-
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</description>
-    </item>
-    
-    <item>
-      <title>Anhui</title>
-      <link>http://localhost:1313/travel/anhui/</link>
-      <pubDate>Tue, 12 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/travel/anhui/</guid>
-      <description>&lt;p&gt;&lt;strong&gt;写在前面：&lt;/strong&gt; 有一说一，在设计这个网站的时候我设置的是en英文环境，之后自然而然地就用英文来写这些板块了。今天突然想到：&lt;/p&gt;
-&lt;h2 id=&#34;所以为什么我不试试中文呢&#34;&gt;所以，为什么我不试试中文呢&lt;/h2&gt;
-&lt;h2 id=&#34;没想到居然能用出乎意料的适配&#34;&gt;没想到居然能用&amp;hellip;出乎意料的适配&lt;/h2&gt;
-&lt;p&gt;❤一开始其实觉得安徽确实有一点点&amp;hellip;平淡无奇，但是直到吃了土菜馆，发现安徽也有安徽的魅力之处。&lt;/p&gt;
-&lt;p&gt;毫不避讳的说，土菜馆就是这次旅程的&lt;strong&gt;点睛之笔&lt;/strong&gt;，值得下次我们专程再去安徽吃一次😋&lt;/p&gt;
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&#34;en&#34;&gt;
-&lt;head&gt;
-    &lt;meta name=&#34;viewport&#34; content=&#34;user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js&#34;&gt;&lt;/script&gt;
-    &lt;link rel=&#34;stylesheet&#34; href=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js&#34;&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-
-&lt;div data-nanogallery2=&#39;{
-	 &#34;thumbnailDisplayTransition&#34;:          &#34;none&#34;,
-     &#34;thumbnailDisplayTransitionDuration&#34;:  500,
-     &#34;thumbnailDisplayInterval&#34;:            30,
-     &#34;galleryDisplayTransition&#34;:            &#34;none&#34;,
-     &#34;galleryDisplayTransitionDuration&#34;:    500,
-     &#34;galleryDisplayMode&#34;: &#34;rows&#34;,
-     &#34;galleryMaxRows&#34;: 3,
-     &#34;thumbnailDisplayOutsideScreen&#34;: &#34;false&#34;,
-     &#34;eventsDebounceDelay&#34;: 10,
-     &#34;thumbnailL1BorderHorizontal&#34;: 0,
-     &#34;thumbnailL1BorderVertical&#34;: 0,
-     &#34;thumbnailLabel&#34;: {
-        &#34;titleFontSize&#34;: &#34;1em&#34;
-     },
-     &#34;thumbnailHoverEffect2&#34;: &#34;image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)&#34;,
-     &#34;galleryTheme&#34;: {
-        &#34;thumbnail&#34;: {
-            &#34;borderRadius&#34;: &#34;8px&#34;
-        }
-     },
-     &#34;thumbnailToolbarImage&#34;: {
-        &#34;topLeft&#34;: &#34;&#34;,
-        &#34;topRight&#34;: &#34;&#34;,
-        &#34;bottomLeft&#34;: &#34;&#34;,
-        &#34;bottomRight&#34;: &#34;&#34;
-     },
-     &#34;viewerToolbar&#34;:   {
-        &#34;display&#34;: true,
-        &#34;standard&#34;: &#34;label&#34;
-     },
-     &#34;viewerTools&#34;:     {
-        &#34;topLeft&#34;:    &#34;pageCounter, playPauseButton&#34;,
-        &#34;topRight&#34;:   &#34;downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton&#34;
-     },
-     &#34;viewerGalleryTWidth&#34;: 40,
-     &#34;viewerGalleryTHeight&#34;: 40
-}&#39;&gt;
-    
-&lt;a href=&#34;pic/1.JPG&#34; data-ngThumb=&#34;pic/1.JPG&#34;&gt;Oil tea breakfast&lt;/a&gt;
-&lt;a href=&#34;pic/2.JPG&#34; data-ngThumb=&#34;pic/2.JPG&#34;&gt;Kawangka milk tea&lt;/a&gt;
-&lt;a href=&#34;pic/3.JPG&#34; data-ngThumb=&#34;pic/3.JPG&#34;&gt;Delicious bread&lt;/a&gt;
-&lt;a href=&#34;pic/4.JPG&#34; data-ngThumb=&#34;pic/4.JPG&#34;&gt;Anhui city&lt;/a&gt;
-&lt;a href=&#34;pic/5.JPG&#34; data-ngThumb=&#34;pic/5.JPG&#34;&gt;Climb&lt;/a&gt;
-&lt;a href=&#34;pic/6.JPG&#34; data-ngThumb=&#34;pic/6.JPG&#34;&gt;烫串&lt;/a&gt;
-&lt;a href=&#34;pic/7.JPG&#34; data-ngThumb=&#34;pic/7.JPG&#34;&gt;Menu&lt;/a&gt;
-&lt;a href=&#34;pic/8.JPG&#34; data-ngThumb=&#34;pic/8.JPG&#34;&gt;肥肠锅&lt;/a&gt;
-&lt;a href=&#34;pic/9.JPG&#34; data-ngThumb=&#34;pic/9.JPG&#34;&gt;炸串&lt;/a&gt;
-&lt;a href=&#34;pic/10.JPG&#34; data-ngThumb=&#34;pic/10.JPG&#34;&gt;Village Lei&lt;/a&gt;
-&lt;a href=&#34;pic/11.JPG&#34; data-ngThumb=&#34;pic/11.JPG&#34;&gt;Go back&lt;/a&gt;
-
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</description>
-    </item>
-    
-    <item>
-      <title>Singapore</title>
-      <link>http://localhost:1313/travel/singapore/</link>
-      <pubDate>Tue, 12 Mar 2024 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/travel/singapore/</guid>
-      <description>&lt;p&gt;It&amp;rsquo;s my &lt;strong&gt;first time&lt;/strong&gt; to go abroad. Honestly, I was excited and nervous at that time.&lt;/p&gt;
-&lt;p&gt;In addition to attending conferences, I have traveled to many places and experienced the customs of developed countries. It was really an experience of a lifetime.&lt;/p&gt;
-&lt;p&gt;By the way, pork bone tea and stir-fried ox river in spicy soup there is &lt;strong&gt;very delicious&lt;/strong&gt;!😋&lt;/p&gt;
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&#34;en&#34;&gt;
-&lt;head&gt;
-    &lt;meta name=&#34;viewport&#34; content=&#34;user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js&#34;&gt;&lt;/script&gt;
-    &lt;link rel=&#34;stylesheet&#34; href=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css&#34;&gt;
-    &lt;script src=&#34;https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js&#34;&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-
-&lt;div data-nanogallery2=&#39;{
-	 &#34;thumbnailDisplayTransition&#34;:          &#34;none&#34;,
-     &#34;thumbnailDisplayTransitionDuration&#34;:  500,
-     &#34;thumbnailDisplayInterval&#34;:            30,
-     &#34;galleryDisplayTransition&#34;:            &#34;none&#34;,
-     &#34;galleryDisplayTransitionDuration&#34;:    500,
-     &#34;galleryDisplayMode&#34;: &#34;rows&#34;,
-     &#34;galleryMaxRows&#34;: 3,
-     &#34;thumbnailDisplayOutsideScreen&#34;: &#34;false&#34;,
-     &#34;eventsDebounceDelay&#34;: 10,
-     &#34;thumbnailL1BorderHorizontal&#34;: 0,
-     &#34;thumbnailL1BorderVertical&#34;: 0,
-     &#34;thumbnailLabel&#34;: {
-        &#34;titleFontSize&#34;: &#34;1em&#34;
-     },
-     &#34;thumbnailHoverEffect2&#34;: &#34;image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)&#34;,
-     &#34;galleryTheme&#34;: {
-        &#34;thumbnail&#34;: {
-            &#34;borderRadius&#34;: &#34;8px&#34;
-        }
-     },
-     &#34;thumbnailToolbarImage&#34;: {
-        &#34;topLeft&#34;: &#34;&#34;,
-        &#34;topRight&#34;: &#34;&#34;,
-        &#34;bottomLeft&#34;: &#34;&#34;,
-        &#34;bottomRight&#34;: &#34;&#34;
-     },
-     &#34;viewerToolbar&#34;:   {
-        &#34;display&#34;: true,
-        &#34;standard&#34;: &#34;label&#34;
-     },
-     &#34;viewerTools&#34;:     {
-        &#34;topLeft&#34;:    &#34;pageCounter, playPauseButton&#34;,
-        &#34;topRight&#34;:   &#34;downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton&#34;
-     },
-     &#34;viewerGalleryTWidth&#34;: 40,
-     &#34;viewerGalleryTHeight&#34;: 40
-}&#39;&gt;
-    
-&lt;a href=&#34;pic/1.JPG&#34; data-ngThumb=&#34;pic/1.JPG&#34;&gt;Roomtour&lt;/a&gt;
-&lt;a href=&#34;pic/2.JPG&#34; data-ngThumb=&#34;pic/2.JPG&#34;&gt;Good breakfast&lt;/a&gt;
-&lt;a href=&#34;pic/3.JPG&#34; data-ngThumb=&#34;pic/3.JPG&#34;&gt;Street sign&lt;/a&gt;
-&lt;a href=&#34;pic/4.JPG&#34; data-ngThumb=&#34;pic/4.JPG&#34;&gt;Merlion&lt;/a&gt;
-&lt;a href=&#34;pic/5.JPG&#34; data-ngThumb=&#34;pic/5.JPG&#34;&gt;Gardens by the Bay&lt;/a&gt;
-&lt;a href=&#34;pic/6.JPG&#34; data-ngThumb=&#34;pic/6.JPG&#34;&gt;Gardens by the Bay&lt;/a&gt;
-&lt;a href=&#34;pic/7.JPG&#34; data-ngThumb=&#34;pic/7.JPG&#34;&gt;Orchard RD&lt;/a&gt;
-&lt;a href=&#34;pic/8.JPG&#34; data-ngThumb=&#34;pic/8.JPG&#34;&gt;Chinatown&lt;/a&gt;
-&lt;a href=&#34;pic/9.JPG&#34; data-ngThumb=&#34;pic/9.JPG&#34;&gt;Pork Bone Tea&lt;/a&gt;
-&lt;a href=&#34;pic/10.JPG&#34; data-ngThumb=&#34;pic/10.JPG&#34;&gt;stir-fried ox river in spicy soup&lt;/a&gt;
-&lt;a href=&#34;pic/11.JPG&#34; data-ngThumb=&#34;pic/11.JPG&#34;&gt;Go back&lt;/a&gt;
-&lt;a href=&#34;pic/12.JPG&#34; data-ngThumb=&#34;pic/12.JPG&#34;&gt;Changi Airport&lt;/a&gt;
-
-&lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</description>
-    </item>
-    
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Travel | Xuning Zheng-An academic trash</title><link>https://zxn091651.github.io/travel/</link><atom:link href="https://zxn091651.github.io/travel/index.xml" rel="self" type="application/rss+xml"/><description>Travel</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Fri, 17 May 2024 00:00:00 +0000</lastBuildDate><image><url>https://zxn091651.github.io/media/icon_hu68170e94a17a2a43d6dcb45cf0e8e589_3079_512x512_fill_lanczos_center_3.png</url><title>Travel</title><link>https://zxn091651.github.io/travel/</link></image><item><title>Quanzhou</title><link>https://zxn091651.github.io/travel/quanzhou/</link><pubDate>Fri, 17 May 2024 00:00:00 +0000</pubDate><guid>https://zxn091651.github.io/travel/quanzhou/</guid><description>&lt;p>&lt;strong>Quanzhou&lt;/strong> is actually a nice city for travelling and enjoying. Although the schedule of the competition was nervous, we still enjoyed some local food, which was delicious.😋&lt;/p>
+&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1">
+&lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js">&lt;/script>
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css">
+&lt;script src="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js">&lt;/script>
+&lt;/head>
+&lt;body>
+&lt;div data-nanogallery2='{
+"thumbnailDisplayTransition": "none",
+"thumbnailDisplayTransitionDuration": 500,
+"thumbnailDisplayInterval": 30,
+"galleryDisplayTransition": "none",
+"galleryDisplayTransitionDuration": 500,
+"galleryDisplayMode": "rows",
+"galleryMaxRows": 3,
+"thumbnailDisplayOutsideScreen": "false",
+"eventsDebounceDelay": 10,
+"thumbnailL1BorderHorizontal": 0,
+"thumbnailL1BorderVertical": 0,
+"thumbnailLabel": {
+"titleFontSize": "1em"
+},
+"thumbnailHoverEffect2": "image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)",
+"galleryTheme": {
+"thumbnail": {
+"borderRadius": "8px"
+}
+},
+"thumbnailToolbarImage": {
+"topLeft": "",
+"topRight": "",
+"bottomLeft": "",
+"bottomRight": ""
+},
+"viewerToolbar": {
+"display": true,
+"standard": "label"
+},
+"viewerTools": {
+"topLeft": "pageCounter, playPauseButton",
+"topRight": "downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton"
+},
+"viewerGalleryTWidth": 40,
+"viewerGalleryTHeight": 40
+}'>
+&lt;a href="pic/1.JPG" data-ngThumb="pic/1.JPG">Start tour&lt;/a>
+&lt;a href="pic/2.JPG" data-ngThumb="pic/2.JPG">Simple lunch&lt;/a>
+&lt;a href="pic/3.JPG" data-ngThumb="pic/3.JPG">Contest&lt;/a>
+&lt;a href="pic/4.JPG" data-ngThumb="pic/4.JPG">BBQ&lt;/a>
+&lt;a href="pic/5.JPG" data-ngThumb="pic/5.JPG">Our room&lt;/a>
+&lt;a href="pic/6.JPG" data-ngThumb="pic/6.JPG">Shaxian Delicacies&lt;/a>
+&lt;a href="pic/7.JPG" data-ngThumb="pic/7.JPG">Mc&lt;/a>
+&lt;a href="pic/8.JPG" data-ngThumb="pic/8.JPG">Hamburger&lt;/a>
+&lt;a href="pic/9.JPG" data-ngThumb="pic/9.JPG">Cool robot&lt;/a>
+&lt;a href="pic/10.JPG" data-ngThumb="pic/10.JPG">Beef hot pot&lt;/a>
+&lt;a href="pic/11.JPG" data-ngThumb="pic/11.JPG">Fish&lt;/a>
+&lt;a href="pic/Quanzhou.mp4" data-ngThumb="pic/Quanzhou.mp4">Cute dog robot&lt;/a>
+&lt;/div>
+&lt;/body>
+&lt;/html></description></item><item><title>Anhui</title><link>https://zxn091651.github.io/travel/anhui/</link><pubDate>Tue, 12 Mar 2024 00:00:00 +0000</pubDate><guid>https://zxn091651.github.io/travel/anhui/</guid><description>&lt;p>&lt;strong>写在前面：&lt;/strong> 有一说一，在设计这个网站的时候我设置的是en英文环境，之后自然而然地就用英文来写这些板块了。今天突然想到：&lt;/p>
+&lt;h2 id="所以为什么我不试试中文呢">所以，为什么我不试试中文呢&lt;/h2>
+&lt;h2 id="没想到居然能用出乎意料的适配">没想到居然能用&amp;hellip;出乎意料的适配&lt;/h2>
+&lt;p>❤一开始其实觉得安徽确实有一点点&amp;hellip;平淡无奇，但是直到吃了土菜馆，发现安徽也有安徽的魅力之处。&lt;/p>
+&lt;p>毫不避讳的说，土菜馆就是这次旅程的&lt;strong>点睛之笔&lt;/strong>，值得下次我们专程再去安徽吃一次😋&lt;/p>
+&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1">
+&lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js">&lt;/script>
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css">
+&lt;script src="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js">&lt;/script>
+&lt;/head>
+&lt;body>
+&lt;div data-nanogallery2='{
+"thumbnailDisplayTransition": "none",
+"thumbnailDisplayTransitionDuration": 500,
+"thumbnailDisplayInterval": 30,
+"galleryDisplayTransition": "none",
+"galleryDisplayTransitionDuration": 500,
+"galleryDisplayMode": "rows",
+"galleryMaxRows": 3,
+"thumbnailDisplayOutsideScreen": "false",
+"eventsDebounceDelay": 10,
+"thumbnailL1BorderHorizontal": 0,
+"thumbnailL1BorderVertical": 0,
+"thumbnailLabel": {
+"titleFontSize": "1em"
+},
+"thumbnailHoverEffect2": "image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)",
+"galleryTheme": {
+"thumbnail": {
+"borderRadius": "8px"
+}
+},
+"thumbnailToolbarImage": {
+"topLeft": "",
+"topRight": "",
+"bottomLeft": "",
+"bottomRight": ""
+},
+"viewerToolbar": {
+"display": true,
+"standard": "label"
+},
+"viewerTools": {
+"topLeft": "pageCounter, playPauseButton",
+"topRight": "downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton"
+},
+"viewerGalleryTWidth": 40,
+"viewerGalleryTHeight": 40
+}'>
+&lt;a href="pic/1.JPG" data-ngThumb="pic/1.JPG">Oil tea breakfast&lt;/a>
+&lt;a href="pic/2.JPG" data-ngThumb="pic/2.JPG">Kawangka milk tea&lt;/a>
+&lt;a href="pic/3.JPG" data-ngThumb="pic/3.JPG">Delicious bread&lt;/a>
+&lt;a href="pic/4.JPG" data-ngThumb="pic/4.JPG">Anhui city&lt;/a>
+&lt;a href="pic/5.JPG" data-ngThumb="pic/5.JPG">Climb&lt;/a>
+&lt;a href="pic/6.JPG" data-ngThumb="pic/6.JPG">烫串&lt;/a>
+&lt;a href="pic/7.JPG" data-ngThumb="pic/7.JPG">Menu&lt;/a>
+&lt;a href="pic/8.JPG" data-ngThumb="pic/8.JPG">肥肠锅&lt;/a>
+&lt;a href="pic/9.JPG" data-ngThumb="pic/9.JPG">炸串&lt;/a>
+&lt;a href="pic/10.JPG" data-ngThumb="pic/10.JPG">Village Lei&lt;/a>
+&lt;a href="pic/11.JPG" data-ngThumb="pic/11.JPG">Go back&lt;/a>
+&lt;/div>
+&lt;/body>
+&lt;/html></description></item><item><title>Singapore</title><link>https://zxn091651.github.io/travel/singapore/</link><pubDate>Tue, 12 Mar 2024 00:00:00 +0000</pubDate><guid>https://zxn091651.github.io/travel/singapore/</guid><description>&lt;p>It&amp;rsquo;s my &lt;strong>first time&lt;/strong> to go abroad. Honestly, I was excited and nervous at that time.&lt;/p>
+&lt;p>In addition to attending conferences, I have traveled to many places and experienced the customs of developed countries. It was really an experience of a lifetime.&lt;/p>
+&lt;p>By the way, pork bone tea and stir-fried ox river in spicy soup there is &lt;strong>very delicious&lt;/strong>!😋&lt;/p>
+&lt;!DOCTYPE html>
+&lt;html lang="en">
+&lt;head>
+&lt;meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1">
+&lt;script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js">&lt;/script>
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/css/nanogallery2.min.css">
+&lt;script src="https://cdn.jsdelivr.net/npm/nanogallery2@3.0.5/dist/jquery.nanogallery2.min.js">&lt;/script>
+&lt;/head>
+&lt;body>
+&lt;div data-nanogallery2='{
+"thumbnailDisplayTransition": "none",
+"thumbnailDisplayTransitionDuration": 500,
+"thumbnailDisplayInterval": 30,
+"galleryDisplayTransition": "none",
+"galleryDisplayTransitionDuration": 500,
+"galleryDisplayMode": "rows",
+"galleryMaxRows": 3,
+"thumbnailDisplayOutsideScreen": "false",
+"eventsDebounceDelay": 10,
+"thumbnailL1BorderHorizontal": 0,
+"thumbnailL1BorderVertical": 0,
+"thumbnailLabel": {
+"titleFontSize": "1em"
+},
+"thumbnailHoverEffect2": "image_scale_1.00_1.10|label_backgroundColor_rgba(0,0,0,0)_rgba(255,255,255,0)",
+"galleryTheme": {
+"thumbnail": {
+"borderRadius": "8px"
+}
+},
+"thumbnailToolbarImage": {
+"topLeft": "",
+"topRight": "",
+"bottomLeft": "",
+"bottomRight": ""
+},
+"viewerToolbar": {
+"display": true,
+"standard": "label"
+},
+"viewerTools": {
+"topLeft": "pageCounter, playPauseButton",
+"topRight": "downloadButton, rotateLeft, zoomButton, fullscreenButton, closeButton"
+},
+"viewerGalleryTWidth": 40,
+"viewerGalleryTHeight": 40
+}'>
+&lt;a href="pic/1.JPG" data-ngThumb="pic/1.JPG">Roomtour&lt;/a>
+&lt;a href="pic/2.JPG" data-ngThumb="pic/2.JPG">Good breakfast&lt;/a>
+&lt;a href="pic/3.JPG" data-ngThumb="pic/3.JPG">Street sign&lt;/a>
+&lt;a href="pic/4.JPG" data-ngThumb="pic/4.JPG">Merlion&lt;/a>
+&lt;a href="pic/5.JPG" data-ngThumb="pic/5.JPG">Gardens by the Bay&lt;/a>
+&lt;a href="pic/6.JPG" data-ngThumb="pic/6.JPG">Gardens by the Bay&lt;/a>
+&lt;a href="pic/7.JPG" data-ngThumb="pic/7.JPG">Orchard RD&lt;/a>
+&lt;a href="pic/8.JPG" data-ngThumb="pic/8.JPG">Chinatown&lt;/a>
+&lt;a href="pic/9.JPG" data-ngThumb="pic/9.JPG">Pork Bone Tea&lt;/a>
+&lt;a href="pic/10.JPG" data-ngThumb="pic/10.JPG">stir-fried ox river in spicy soup&lt;/a>
+&lt;a href="pic/11.JPG" data-ngThumb="pic/11.JPG">Go back&lt;/a>
+&lt;a href="pic/12.JPG" data-ngThumb="pic/12.JPG">Changi Airport&lt;/a>
+&lt;/div>
+&lt;/body>
+&lt;/html></description></item></channel></rss>
