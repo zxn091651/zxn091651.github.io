@@ -192,7 +192,7 @@
   (() => {
     const box = $('.sling'), ball = $('.sling__ball'), band = $('.sling__band');
     const hint = $('.sling__hint');
-    const W = 220, AX = 40, BX = 180, AY = 48, R = 30;
+    const W = 220, AX = 40, BX = 180, AY = 120, R = 30; // posts sit low: you pull UP (away from GitHub) and let go, like a real slingshot
     const x = new Spring(110, { k: 260, c: 7, eps: 0.05 }), y = new Spring(AY, { k: 260, c: 7, eps: 0.05 });
     let drag = null, used = false, armed = false;
     ball.addEventListener('pointerdown', (e) => {
@@ -208,8 +208,8 @@
       let dx = e.clientX - drag.ox - drag.gx - 110, dy = e.clientY - drag.oy - drag.gy - AY;
       const len = Math.hypot(dx, dy), max = 150;
       if (len > max * 0.6) { const f = (max * 0.6 + (len - max * 0.6) * 0.35) / len; dx *= f; dy *= f; } // rubber resistance
-      x.t = 110 + dx; y.t = AY + Math.max(-26, dy);
-      armed = dy > 70;
+      x.t = 110 + dx; y.t = AY + Math.min(26, dy);
+      armed = dy < -70;
       box.classList.toggle('is-armed', armed);
     });
     const release = () => {
@@ -221,9 +221,9 @@
     };
     addEventListener('pointerup', release); addEventListener('pointercancel', release);
     ball.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); y.kick(900); setTimeout(() => J.scrollTo($('#github').offsetTop), 200); } });
-    // gentle idle nudge so people discover it
+    // gentle idle nudge (a little tug upward) so people discover it
     let n = 0;
-    const nudge = () => { if (!used && n++ < 3) { y.kick(520); setTimeout(nudge, 6500); } };
+    const nudge = () => { if (!used && n++ < 3) { y.kick(-520); setTimeout(nudge, 6500); } };
     setTimeout(nudge, 4200);
     J.tick((dt) => {
       const r = box.getBoundingClientRect();

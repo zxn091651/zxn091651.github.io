@@ -17,7 +17,7 @@
   const btn = $('.nav__music');
   if (!AC || !J) { if (btn) btn.remove(); return; }
 
-  const MASTER = 0.62;
+  const MASTER = 0.3; // background level: quiet enough to sit under the page
   const BPM = 104, SPB = 60 / BPM, S16 = SPB / 4, BAR = SPB * 4;
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 

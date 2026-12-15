@@ -29,12 +29,14 @@
           <p class="trip__sub">${t.sub}</p>
           <p class="trip__blurb">${t.blurb}</p>
           <ul class="tags">${t.tags.map((x) => `<li>${x}</li>`).join('')}</ul>
+          <button type="button" class="pillbtn trip__all" data-act="all" data-cursor="全部照片">查看${t.zh}全部 ${t.photos.length} 张照片 <span aria-hidden="true">→</span></button>
         </div>
       </header>
       <div class="table" role="group" aria-label="${t.en} 照片桌面">
         <div class="table__tools">
           <button type="button" data-act="tidy" data-cursor="整理">整理 <i>Tidy</i></button>
           <button type="button" data-act="scatter" data-cursor="撒开">撒开 <i>Toss</i></button>
+          <button type="button" data-act="all" data-cursor="全部照片">全部 <i>All</i></button>
         </div>
       </div>`;
     root.append(art);
@@ -68,6 +70,7 @@
 
     table.querySelector('[data-act=tidy]').addEventListener('click', () => tidy(T));
     table.querySelector('[data-act=scatter]').addEventListener('click', () => scatter(T));
+    art.querySelectorAll('[data-act=all]').forEach((b) => b.addEventListener('click', () => openSheet(T)));
 
     layout(T, true);
     new IntersectionObserver((es) => {
@@ -200,18 +203,20 @@
   }
 
   // geometry of the polaroid image of index i, relative to the final lightbox rect
+  // the element a photo flies from / back to: a polaroid on the table, or a thumbnail in the "all photos" sheet
+  const homeEl = (i) => (L.grid ? L.grid[i] : L.T.pols[i].el);
   function flipFrom(i) {
     const P = L.T.pols[i];
-    const img = P.el.querySelector('.pol__img').getBoundingClientRect();
+    const img = (L.grid ? L.grid[i] : P.el.querySelector('.pol__img')).getBoundingClientRect();
     const S = L.slides[i];
     const fcx = L.vw / 2, fcy = L.vh / 2 - 34;
-    const rot = P.tos.r.x;
+    const rot = L.grid ? 0 : P.tos.r.x;
     return { dx: img.left + img.width / 2 - fcx, dy: img.top + img.height / 2 - fcy, sx: img.width / S.fw, sy: img.height / S.fh, rot };
   }
 
-  function openLB(T, i) {
+  function openLB(T, i, grid = null) {
     if (L.open) return;
-    L.open = true; L.closing = false; L.T = T; L.i = L.from = i;
+    L.open = true; L.closing = false; L.T = T; L.i = L.from = i; L.grid = grid;
     lb.hidden = false; document.documentElement.classList.add('lb-open');
     buildSlides();
     tx.set(-i * L.vw);
@@ -219,7 +224,7 @@
     const f = flipFrom(i);
     fdx.set(f.dx); fdy.set(f.dy); fsx.set(f.sx); fsy.set(f.sy); frot.set(f.rot); dyS.set(0); bgS.set(0);
     fdx.t = fdy.t = 0; fsx.t = fsy.t = 1; frot.t = 0; bgS.t = 1;
-    T.pols[i].el.style.visibility = 'hidden';
+    homeEl(i).style.visibility = 'hidden';
     lb.classList.add('is-open');
     btnX.focus({ preventScroll: true });
   }
@@ -228,12 +233,12 @@
     if (!L.open || L.closing) return;
     L.closing = true;
     const T = L.T;
-    T.pols.forEach((P) => { P.el.style.visibility = ''; });
-    const dst = T.pols[L.i];
+    (L.grid || T.pols.map((P) => P.el)).forEach((el) => { el.style.visibility = ''; });
+    const dst = homeEl(L.i);
     // the polaroid we land on stays hidden until we arrive
-    dst.el.style.visibility = 'hidden'; L.dst = dst;
+    dst.style.visibility = 'hidden'; L.dst = dst;
     // if the user swiped to another photo, the table may have scrolled out of view: fade instead of flying
-    const r = dst.el.getBoundingClientRect();
+    const r = dst.getBoundingClientRect();
     const onScreen = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
     // bring the track to the current slide first (in case a swipe is in flight)
     tx.t = -L.i * L.vw;
@@ -250,7 +255,8 @@
     L.open = false; L.closing = false;
     lb.hidden = true; lb.classList.remove('is-open', 'is-closing');
     document.documentElement.classList.remove('lb-open');
-    if (L.dst) { L.dst.el.style.visibility = ''; L.dst = null; }
+    if (L.dst) { L.dst.style.visibility = ''; L.dst = null; }
+    L.grid = null;
     L.slides.forEach((S) => { if (S.el && S.el.tagName === 'VIDEO') S.el.pause(); });
     track.innerHTML = ''; L.slides = [];
     Object.assign(fdx, { k: 150, c: 15 }); Object.assign(fdy, { k: 150, c: 15 });
@@ -266,7 +272,7 @@
   btnPrev.addEventListener('click', () => go(L.i - 1));
   btnNext.addEventListener('click', () => go(L.i + 1));
   addEventListener('keydown', (e) => {
-    if (!L.open) return;
+    if (!L.open) { if (e.key === 'Escape' && sheet.open) closeSheet(); return; }
     if (e.key === 'Escape') closeLB();
     else if (e.key === 'ArrowRight') go(L.i + 1);
     else if (e.key === 'ArrowLeft') go(L.i - 1);
@@ -320,4 +326,56 @@
     }
     if (L.closing && fdx.settled && fdy.settled && fsx.settled && fsy.settled && bgS.settled) finishClose();
   });
+
+  /* ============================== "all photos" sheet ============================== */
+  // a contact sheet of every photo in a trip; it springs up from the bottom, tap a thumbnail to open the lightbox from it
+  const sheet = { open: false, T: null, items: [] };
+  const sh = document.createElement('div');
+  sh.className = 'sheet'; sh.hidden = true;
+  sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
+  sh.innerHTML = `<div class="sheet__bg"></div>
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <div><small class="sheet__no"></small><h3 class="sheet__title"></h3><p class="sheet__meta"></p></div>
+        <button type="button" class="sheet__x" aria-label="关闭">×</button>
+      </header>
+      <div class="sheet__scroll"><div class="sheet__grid"></div></div>
+    </div>`;
+  document.body.append(sh);
+  const shGrid = sh.querySelector('.sheet__grid'), shScroll = sh.querySelector('.sheet__scroll'), shX = sh.querySelector('.sheet__x');
+
+  function openSheet(T) {
+    if (sheet.open) return;
+    sheet.open = true; sheet.T = T;
+    const t = T.t;
+    sh.style.setProperty('--tbg', t.bg); sh.style.setProperty('--t1', t.colors[0]); sh.style.setProperty('--t2', t.colors[1]);
+    sh.setAttribute('aria-label', `${t.zh}全部照片`);
+    sh.querySelector('.sheet__no').textContent = `${t.no} / 03 · ${t.en}`;
+    sh.querySelector('.sheet__title').textContent = `${t.zh} · 全部照片`;
+    sh.querySelector('.sheet__meta').textContent = `${t.year} · 共 ${t.photos.length} 张 · 点一张放大`;
+    shGrid.innerHTML = ''; sheet.items = [];
+    t.photos.forEach((p, i) => {
+      const m = META[`${t.id}/${p.n}`];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sheet__item'; b.style.setProperty('--i', i); b.style.setProperty('--ph', m.c);
+      b.setAttribute('aria-label', `${p.zh} ${p.en}`);
+      b.innerHTML = `<span class="sheet__img" style="aspect-ratio:${(m.w / m.h).toFixed(3)}"><img src="${thumbSrc(t, p)}" alt="" width="${m.w}" height="${m.h}" loading="lazy" decoding="async" draggable="false">${p.video ? '<span class="pol__vid">▶ VIDEO</span>' : ''}</span><span class="sheet__cap"><b>${p.zh}</b><i>${p.en}</i></span>`;
+      b.addEventListener('click', () => openLB(T, i, sheet.items.map((x) => x.querySelector('.sheet__img'))));
+      shGrid.append(b); sheet.items.push(b);
+    });
+    shScroll.scrollTop = 0;
+    sh.hidden = false; document.documentElement.classList.add('sheet-open');
+    void sh.offsetWidth; sh.classList.add('is-open');
+    shX.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheet.open) return;
+    sheet.open = false; sh.classList.remove('is-open');
+    setTimeout(() => {
+      if (sheet.open) return;
+      sh.hidden = true; document.documentElement.classList.remove('sheet-open'); shGrid.innerHTML = '';
+    }, 520);
+  }
+  shX.addEventListener('click', closeSheet);
+  sh.querySelector('.sheet__bg').addEventListener('click', closeSheet);
 })();

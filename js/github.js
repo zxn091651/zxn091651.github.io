@@ -145,7 +145,13 @@
     }
 
     tick(dt) {
-      if (!this.days || !this.vis) return;
+      if (!this.days) return;
+      if (!this.vis) { // scrolled away: make sure the tooltip can't stay frozen on screen as a tiny white chip
+        this.hover = -1; this.tipS.t = 0; this.tipS.step(dt);
+        if (this.tipS.x < 0.02) this.tip.style.visibility = 'hidden';
+        else this.tip.style.transform = `translate3d(${this.tipX.x}px,${this.tipY.x}px,0) scale(${Math.max(0, this.tipS.x)})`;
+        return;
+      }
       this.t += dt;
       const { U, V, valid, cols } = this; const N = U.length;
       const P = J.ptr;
@@ -204,6 +210,7 @@
         }
       }
       this.tipS.t = hv >= 0 ? 1 : 0;
+      this.tip.style.visibility = hv >= 0 || this.tipS.x > 0.02 ? 'visible' : 'hidden';
       this.tipX.t = P.x + 14; this.tipY.t = P.y - 46;
       this.tipX.step(dt); this.tipY.step(dt); this.tipS.step(dt);
       this.tip.style.transform = `translate3d(${this.tipX.x}px,${this.tipY.x}px,0) scale(${Math.max(0, this.tipS.x)})`;
