@@ -55,6 +55,7 @@
     const probe = scrollY + innerHeight * 0.42;
     let cur = 0; tops.forEach((t, i) => { if (probe >= t) cur = i; });
     setActive(cur, active === -1);
+    J.section = cur; // the soundtrack follows the section you're in
     bl.step(dt); br.step(dt);
     const stretch = clamp(Math.abs(br.v - bl.v) / 4000, 0, 0.18);
     blob.style.transform = `translate3d(${bl.x.toFixed(2)}px,0,0) scaleY(${(1 - stretch).toFixed(3)})`;

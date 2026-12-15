@@ -302,12 +302,13 @@
       const used = new Set();
       groups.forEach((g, i) => {
         const T = TYPES[g.type] || DEFAULT_TYPE; used.add(g.type);
-        const r = clamp(30 + Math.sqrt(g.n) * 11, 30, 74);
+        const sc = this.W < 520 ? 0.74 : 1; // smaller bubbles in a phone-width pit
+        const r = Math.round(clamp(30 + Math.sqrt(g.n) * 11, 30, 74) * sc);
         const el = document.createElement('div');
         el.className = 'bub'; el.style.width = el.style.height = r * 2 + 'px';
         el.style.setProperty('--bc', T.c); el.style.setProperty('--bf', T.fg);
         const name = g.repo.split('/')[1];
-        el.innerHTML = `<div class="bub__in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:${Math.round(r * 0.5)}px;height:${Math.round(r * 0.5)}px">${T.ic}</svg>${r >= 50 ? `<span class="bub__t">${name}</span>` : ''}${g.n > 1 ? `<span class="bub__n">×${g.n}</span>` : ''}</div>`;
+        el.innerHTML = `<div class="bub__in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:${Math.round(r * 0.5)}px;height:${Math.round(r * 0.5)}px">${T.ic}</svg>${r >= (sc < 1 ? 44 : 50) ? `<span class="bub__t">${name}</span>` : ''}${g.n > 1 ? `<span class="bub__n">×${g.n}</span>` : ''}</div>`;
         el.setAttribute('aria-label', `${name} ${T.zh}`);
         const b = { el, inn: el.firstChild, g, r, x: r + rnd() * Math.max(10, this.W - r * 2), y: -r - i * 74 - rnd() * 60, vx: (rnd() - 0.5) * 120, vy: 0, m: r * r, sq: new Spring(0, { k: 340, c: 10, eps: 0.003 }), nx: 0, ny: 1, drag: null };
         el.style.transform = `translate3d(${(b.x - r).toFixed(1)}px,${(b.y - r).toFixed(1)}px,0)`;
@@ -325,18 +326,18 @@
 
     tick(dt) {
       if (!this.vis || !this.started || !this.bs.length) return;
-      const W = this.W, H = this.H, e = 0.52, g = 1700;
+      const W = this.W - 2, H = this.H, e = 0.52, g = 1700; // 2px inset so bubbles never look clipped by the rounded wall
       const lp = this.local();
       if (!J.ptr.down) this.bs.forEach((b) => { if (b.drag) { b.drag = null; b.el.classList.remove('is-held'); } });
       const steps = Math.max(1, Math.ceil(dt / (1 / 120))); const h = dt / steps;
       for (let s = 0; s < steps; s++) {
         for (const b of this.bs) {
           if (b.drag) {
-            const tx = clamp(lp.x - b.drag.gx, b.r, W - b.r), ty = clamp(lp.y - b.drag.gy, b.r, H - b.r);
+            const tx = clamp(lp.x - b.drag.gx, b.r + 2, W - b.r), ty = clamp(lp.y - b.drag.gy, b.r, H - b.r);
             b.vx = clamp((tx - b.x) * 22, -3200, 3200); b.vy = clamp((ty - b.y) * 22, -3200, 3200);
           } else { b.vy += g * h; b.vx *= 1 - 0.18 * h; }
           b.x += b.vx * h; b.y += b.vy * h;
-          if (b.x < b.r) { b.x = b.r; if (b.vx < 0) { b.sq.kick(Math.min(9, -b.vx * 0.012)); b.nx = 1; b.ny = 0; b.vx *= -e; } }
+          if (b.x < b.r + 2) { b.x = b.r + 2; if (b.vx < 0) { b.sq.kick(Math.min(9, -b.vx * 0.012)); b.nx = 1; b.ny = 0; b.vx *= -e; } }
           if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.sq.kick(Math.min(9, b.vx * 0.012)); b.nx = 1; b.ny = 0; b.vx *= -e; } }
           if (b.y > H - b.r) {
             b.y = H - b.r;
@@ -404,8 +405,11 @@
     }
     tick(dt) {
       if (!this.vis) return;
+      this.acc = (this.acc || 0) + dt;
+      const check = this.acc > 0.2; if (check) this.acc = 0;
       for (let i = 0; i < this.segs.length; i++) {
         const s = this.segs[i];
+        if (check) s.el.classList.toggle('seg--v', s.el.clientWidth < 78); // too narrow for a label → write it sideways
         s.sp.t = s.n + (this.hover === i ? this.total * 0.9 : 0) + (this.hover >= 0 && this.hover !== i ? -s.n * 0.35 : 0);
         s.sp.step(dt);
         s.el.style.flexGrow = Math.max(0.05, s.sp.x).toFixed(3);
