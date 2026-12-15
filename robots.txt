@@ -1,3 +1,2 @@
 User-agent: *
-
-Sitemap: https://zxn091651.github.io/sitemap.xml
+Allow: /
