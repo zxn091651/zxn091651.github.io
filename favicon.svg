@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="116" fill="#14110F"/>
+<g fill="none" stroke-width="100" stroke-linecap="round">
+<path d="M354 150L158 346" stroke="#B27806"/><path d="M354 154L158 350" stroke="#B27806"/><path d="M354 158L158 354" stroke="#B27806"/><path d="M354 162L158 358" stroke="#B27806"/><path d="M354 166L158 362" stroke="#B27806"/><path d="M354 170L158 366" stroke="#B27806"/><path d="M354 172L158 368" stroke="#B27806"/>
+<path d="M354 146L158 342" stroke="#FFB81C"/>
+<path d="M309.6 156.4L239 227" stroke="#fff" stroke-opacity=".46" stroke-width="15"/>
+<path d="M158 150L354 346" stroke="#B0301C"/><path d="M158 154L354 350" stroke="#B0301C"/><path d="M158 158L354 354" stroke="#B0301C"/><path d="M158 162L354 358" stroke="#B0301C"/><path d="M158 166L354 362" stroke="#B0301C"/><path d="M158 170L354 366" stroke="#B0301C"/><path d="M158 172L354 368" stroke="#B0301C"/>
+<path d="M158 146L354 342" stroke="#FF5A3C"/>
+<path d="M202.4 156.4L273 227" stroke="#fff" stroke-opacity=".46" stroke-width="15"/>
+</g></svg>
