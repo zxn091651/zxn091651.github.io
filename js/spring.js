@@ -125,14 +125,19 @@
   };
 
   /* ---------------- count-up with overshoot ---------------- */
+  // The target is re-read from el.dataset.v on every frame, so fresh data that arrives mid-count
+  // (the live GitHub refresh) retargets the spring instead of being overwritten by a stale number.
   J.countTo = (el, target, o = {}) => {
     const fmt = o.fmt || ((n) => Math.round(n).toLocaleString('en-US'));
     const sp = new Spring(0, { k: 46, c: 7.2, eps: 0.02 });
-    sp.t = target;
+    const want = () => (el.dataset.v !== undefined ? +el.dataset.v : target);
+    sp.t = want();
+    el._counting = true;
     const off = J.tick((dt) => {
+      sp.t = want();
       sp.step(dt);
       el.textContent = fmt(Math.max(0, sp.x));
-      if (sp.settled) { el.textContent = fmt(target); off(); }
+      if (sp.settled) { el.textContent = fmt(sp.t); el._counting = false; off(); }
     });
   };
 

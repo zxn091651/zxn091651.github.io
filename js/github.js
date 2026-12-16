@@ -40,6 +40,7 @@
     if (days[i].count === 0) i--; // today may not have happened yet
     for (; i >= 0 && days[i].count > 0; i--) cur++;
     const [mk, mv] = Object.entries(months).sort((a, b) => b[1] - a[1])[0];
+    longest = Math.max(longest, cur); // the running streak is itself a streak
     return { total, active, best, longest, cur, busiest: { m: +mk.slice(5), v: mv }, span: days.length };
   }
 
@@ -130,11 +131,25 @@
     onDown(e) {
       const c = this.cellAt(e.clientX, e.clientY);
       if (!c) return;
+      this.splash(c.fc, c.fr, 1);
+      if (J.onPoke) J.onPoke(Math.max(0, Math.min(this.cols - 1, c.col)), Math.max(0, Math.min(6, c.row)), 1); // the Commons layer shares it
+    }
+
+    // push the membrane down around (fc, fr); strength f is relative to a normal finger poke
+    splash(fc, fr, f = 1, color = null) {
+      if (!this.U) return;
       for (let i = 0; i < this.U.length; i++) {
         const col = (i / 7) | 0, row = i % 7;
-        const f = Math.exp(-((col - c.fc) ** 2 + (row - c.fr) ** 2) / (2 * 1.1 * 1.1));
-        if (f > 0.02) this.V[i] -= 16 * f;
+        const g = Math.exp(-((col - fc) ** 2 + (row - fr) ** 2) / (2 * 1.1 * 1.1));
+        if (g > 0.02) this.V[i] -= 16 * f * g;
       }
+      if (color) (this.rings || (this.rings = [])).push({ fc, fr, t: 0, color }); // a visitor's ring, in their colour
+    }
+
+    // a poke from another visitor: only worth simulating while the calendar is on screen
+    remotePoke(col, row, f, color) {
+      if (!this.vis || !this.days) return;
+      this.splash(Math.min(col, this.cols - 1), row, f, color);
     }
 
     cellAt(cx, cy) {
@@ -267,6 +282,17 @@
             rr(ctx, cx - size / 2 - 2, cy - size / 2 - 2, size + 4, size + 4, rad + 2); ctx.stroke();
           }
         }
+      }
+      // rings left by other visitors' pokes: expand and fade over ~0.9 s
+      if (this.rings && this.rings.length) {
+        const dt = 1 / 60;
+        this.rings = this.rings.filter((r) => (r.t += dt) < 0.9);
+        for (const r of this.rings) {
+          const k = r.t / 0.9, e = 1 - (1 - k) * (1 - k);
+          ctx.strokeStyle = r.color; ctx.globalAlpha = (1 - k) * 0.9; ctx.lineWidth = 2.4 * (1 - k) + 0.6;
+          ctx.beginPath(); ctx.arc(ox + (r.fc + 0.5) * p, oy + (r.fr + 0.5) * p, p * (0.5 + e * 2.6), 0, 6.2832); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
       }
       // "today" ring
       const l = this.days[this.last]; const k = l.col * 7 + l.row;
@@ -436,19 +462,20 @@
   /* ============================== wiring ============================== */
   const mattress = new Mattress($('#membrane'), $('#membrane-wrap'), $('#tip'));
   const pit = new Pit($('#pit'), $('#pit-caption'), $('#pit-legend'));
+  J.mattress = mattress;
   const langs = new Langs($('#lang-bar'), $('#repo-list'));
   let counted = false;
 
   function renderStats(st) {
     const set = (id, n, sub) => {
       const el = $(`#${id} .stat__n`); el.dataset.v = n; $(`#${id} .stat__s`).innerHTML = sub;
-      if (counted) el.textContent = n;
+      if (counted && !el._counting) el.textContent = n;
     };
     set('st-total', st.total, '过去一年');
     set('st-active', st.active, `占全年 ${Math.round((st.active / st.span) * 100)}%`);
     set('st-streak', st.cur, `最长曾连续 ${st.longest} 天`);
     set('st-best', st.best.count, md(st.best.date));
-    $('#gh-lead-n').dataset.v = st.total; if (counted) $('#gh-lead-n').textContent = st.total;
+    $('#gh-lead-n').dataset.v = st.total; if (counted && !$('#gh-lead-n')._counting) $('#gh-lead-n').textContent = st.total;
     $('#gh-busiest').textContent = `${st.busiest.m} 月`;
     $('#gh-busiest-n').textContent = st.busiest.v;
     const chip = $('#chip-total'); if (chip) chip.textContent = st.total;

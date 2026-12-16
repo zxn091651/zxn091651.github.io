@@ -121,6 +121,27 @@
 
   <div class="wrap" id="trips"></div>
 
+  <!-- Only revealed by js/commons.js when a live server answers (never on static hosting) -->
+  <section class="beat wrap" id="pulse" hidden aria-label="服务器心跳">
+    <div class="pulse__card" data-pop>
+      <div class="pulse__head">
+        <h3>这页的服务器<i>Server pulse</i></h3>
+        <span class="pulse__live" data-on="0">○ 未连接</span>
+      </div>
+      <p class="pulse__lead">这条线的一头是你，另一头是我租的小服务器。每个正在看这页的人都挂在线上 —— <b>拨一下</b>，看你的信号来回要多久。</p>
+      <canvas class="pulse__cv" id="pulse-cv" data-cursor="拨一拨" aria-label="你和服务器之间的一根果冻弦，可以拨动"></canvas>
+      <div class="pulse__stats">
+        <div class="pstat"><b data-k="rtt">—</b><span>往返延迟</span></div>
+        <div class="pstat"><b data-k="here">0</b><span>此刻在场</span></div>
+        <div class="pstat"><b data-k="pokes">0</b><span>累计戳日历</span></div>
+        <div class="pstat"><b data-k="visits">0</b><span>累计到访</span></div>
+        <div class="pstat"><b data-k="up">—</b><span>连续运行</span></div>
+        <div class="pstat"><b data-k="load">—</b><span>服务器负载</span></div>
+      </div>
+      <p class="pulse__note">匿名：只同步光标位置和对日历的戳，不记录 IP，也不收任何文字。左下角的眼睛可以隐身。</p>
+    </div>
+  </section>
+
   <footer class="foot wrap">
     <h2 class="foot__big jt jt--gummy" data-cursor="拖一拖">See you on the road</h2>
     <p>下一站还没想好，但一定先把吃的安排好。</p>
@@ -161,5 +182,6 @@
 <script src="js/travel.js"></script>
 <script src="js/main.js"></script>
 <script src="js/music.js"></script>
+<script src="js/commons.js"></script>
 </body>
 </html>
