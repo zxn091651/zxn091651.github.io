@@ -345,10 +345,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .marquee__track span:nth-child(3n+3)::after { color: var(--mint); }
 
 .trip { margin-top: clamp(64px, 9vw, 130px); }
-.trip__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "no no" "title text" "zh text"; gap: 8px clamp(24px, 5vw, 72px); align-items: end; }
+.trip__head { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "no no" "title title" "zh text"; gap: 8px clamp(24px, 5vw, 72px); align-items: end; }
 .trip__no { grid-area: no; font-size: 14px; font-weight: 700; letter-spacing: .16em; color: var(--muted); }
 .trip__no small { margin-left: 6px; opacity: .6; font-weight: 500; }
-.trip__title { grid-area: title; font-size: clamp(64px, 13vw, 200px); line-height: .94; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96; padding: .02em .04em .1em; justify-self: start; }
+.trip__title { grid-area: title; font-size: clamp(36px, 18cqw, 260px); line-height: .94; max-width: 100%; font-weight: 800; letter-spacing: -.02em; font-variation-settings: "opsz" 96; padding: .02em .04em .1em; justify-self: start; }
 .trip__zh { grid-area: zh; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .trip__zh span { font-size: clamp(32px, 4.4vw, 60px); font-weight: 900; letter-spacing: .08em; color: var(--t1); }
 .trip__zh em { font-style: normal; font-size: 13px; letter-spacing: .1em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
